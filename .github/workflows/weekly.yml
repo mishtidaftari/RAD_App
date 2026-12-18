@@ -52,14 +52,14 @@ jobs:
           python rd_tvfetch_W.py
           echo "✓ Data fetch complete"
 
-      - name: Check market_data.db
+      - name: Check market_data_weekly.db
         run: |
-          if [ -f "market_data.db" ]; then
-            SIZE=$(du -h market_data.db | cut -f1)
-            ROWS=$(sqlite3 market_data.db "SELECT COUNT(*) FROM price_levels;" 2>/dev/null || echo "N/A")
-            echo "✓ market_data.db ready (size: $SIZE, rows: $ROWS)"
+          if [ -f "market_data_weekly.db" ]; then
+            SIZE=$(du -h market_data_weekly.db | cut -f1)
+            ROWS=$(sqlite3 market_data_weekly.db "SELECT COUNT(*) FROM price_levels;" 2>/dev/null || echo "N/A")
+            echo "✓ market_data_weekly.db ready (size: $SIZE, rows: $ROWS)"
           else
-            echo "ERROR: market_data.db not created"
+            echo "ERROR: market_data_weekly.db not created"
             exit 1
           fi
 
@@ -75,14 +75,14 @@ jobs:
           ssh-keyscan -H ${{ secrets.ORACLE_HOST }} >> ~/.ssh/known_hosts 2>/dev/null || true
           echo "✓ Host key added"
 
-      - name: Copy market_data.db to Oracle
+      - name: Copy market_data_weekly.db to Oracle
         run: |
-          echo "Syncing to: ${{ secrets.ORACLE_USER }}@${{ secrets.ORACLE_HOST }}:${{ secrets.ORACLE_DATA_PATH }}/market_data.db"
+          echo "Syncing to: ${{ secrets.ORACLE_USER }}@${{ secrets.ORACLE_HOST }}:${{ secrets.ORACLE_DATA_PATH }}/market_data_weekly.db"
           scp -i ~/.ssh/oracle_key \
             -o StrictHostKeyChecking=accept-new \
             -o ConnectTimeout=10 \
-            market_data.db \
-            ${{ secrets.ORACLE_USER }}@${{ secrets.ORACLE_HOST }}:${{ secrets.ORACLE_DATA_PATH }}/market_data.db
+            market_data_weekly.db \
+            ${{ secrets.ORACLE_USER }}@${{ secrets.ORACLE_HOST }}:${{ secrets.ORACLE_DATA_PATH }}/market_data_weekly.db
           echo "✓ Sync complete"
 
       - name: Cleanup SSH key
