@@ -578,7 +578,7 @@ def process_timeframe(symbols: List[str], timeframe: str,
 
 
 def main() -> int:
-    db_path = "market_data.db"
+    db_path = "market_data_weekly.db"
 
     processors = [PriceLevelsProcessor(db_path)]
 
